@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AnG Productions | Doblaje & Actuación de Voz</title>
+  <link rel="icon" type="image/png" href="logo.png">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-dark: #0a0f1e;
+      --primary-blue: #4f46e5;
+      --secondary-blue: #818cf8;
+      --white: #ffffff;
+      --text-main: #f8fafc;
+      --text-dim: #94a3b8;
+      --glass: rgba(255, 255, 255, 0.04);
+      --glass-border: rgba(255, 255, 255, 0.1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(79, 70, 229, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 50% 100%, rgba(129, 140, 248, 0.1) 0%, transparent 50%);
+      color: var(--text-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+      text-align: center; /* Centrado general */
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      margin: 0 auto;
+    }
+
+    /* ─── ANIMACIONES ──────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── NAVBAR ───────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      flex-direction: column; /* Centrado vertical en móvil */
+      align-items: center;
+      padding: 1.2rem 5%;
+      background: rgba(10, 15, 30, 0.8);
+      backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    @media (min-width: 768px) {
+      nav { flex-direction: row; justify-content: space-between; }
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      text-decoration: none;
+      margin-bottom: 1rem;
+    }
+
+    @media (min-width: 768px) { .nav-logo { margin-bottom: 0; } }
+
+    .nav-logo img { height: 40px; width: auto; }
+
+    /* Estilo de texto eliminado */
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-dim);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    /* ─── HERO ─────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8rem 10% 4rem;
+    }
+
+    .hero-logo {
+      width: 140px;
+      margin-bottom: 2.5rem;
+      filter: drop-shadow(0 0 20px rgba(79, 70, 229, 0.3));
+    }
+
+    .hero-badge {
+      background: rgba(79, 70, 229, 0.1);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      color: var(--secondary-blue);
+      padding: 0.5rem 1.2rem;
+      border-radius: 100px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 7vw, 4.5rem);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      max-width: 900px;
+    }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--text-dim);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+    }
+
+    .btn-primary {
+      background: var(--primary-blue);
+      color: var(--white);
+      padding: 1rem 2.5rem;
+      border-radius: 14px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.3s;
+      box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px -5px rgba(79, 70, 229, 0.5);
+    }
+
+    /* ─── SECCIONES ────────────────────────────────────── */
+    section { padding: 6rem 10%; max-width: 1200px; margin: 0 auto; }
+
+    .section-header { margin-bottom: 4rem; }
+
+    .section-title { font-size: 2.5rem; margin-bottom: 1rem; }
+
+    .section-subtitle { color: var(--text-dim); font-size: 1.05rem; max-width: 500px; margin: 0 auto; }
+
+    /* ─── SERVICIOS ────────────────────────────────────── */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      padding: 3rem 2rem;
+      border-radius: 24px;
+      transition: all 0.3s;
+    }
+
+    .service-card:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--primary-blue);
+      transform: translateY(-5px);
+    }
+
+    .service-icon { font-size: 3.5rem; margin-bottom: 1.5rem; display: block; }
+
+    .service-card h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+
+    .service-card p { color: var(--text-dim); font-size: 0.95rem; }
+
+    /* ─── PROYECTOS ────────────────────────────────────── */
+    .video-wrapper {
+      background: var(--glass);
+      padding: 1rem;
+      border-radius: 28px;
+      border: 1px solid var(--glass-border);
+      max-width: 850px;
+      margin: 0 auto;
+    }
+
+    .video-container {
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .video-container iframe { width: 100%; height: 100%; border: none; }
+
+    /* ─── PROCESO ──────────────────────────────────────── */
+    .steps-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .step {
+      padding: 2rem;
+    }
+
+    .step-number {
+      width: 50px;
+      height: 50px;
+      background: var(--primary-blue);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin: 0 auto 1.5rem;
+    }
+
+    .step h4 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+
+    .step p { color: var(--text-dim); font-size: 0.95rem; }
+
+    /* ─── CONTACTO ─────────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .contact-card {
+      background: var(--white);
+      padding: 2.5rem;
+      border-radius: 24px;
+      color: var(--bg-dark);
+      transition: transform 0.3s;
+    }
+
+    .contact-card:hover { transform: scale(1.02); }
+
+    .contact-card h3 { color: var(--bg-dark); font-size: 1.2rem; margin-bottom: 1rem; }
+
+    .contact-link {
+      font-weight: 700;
+      color: var(--primary-blue);
+      text-decoration: none;
+      display: block;
+      margin-top: 0.5rem;
+    }
+
+    .discord-tag {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #5865F2;
+      margin-top: 0.5rem;
+      display: block;
+    }
+
+    /* ─── FOOTER ───────────────────────────────────────── */
+    footer {
+      padding: 4rem 5%;
+      border-top: 1px solid var(--glass-border);
+      margin-top: 4rem;
+    }
+
+    .footer-logo { height: 50px; margin-bottom: 1.5rem; }
+
+    .footer-text { color: var(--text-dim); font-size: 0.9rem; }
+
+    /* ─── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 600px) {
+      section { padding: 4rem 5%; }
+      .hero-title { font-size: 2.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo">
+      <img src="logo.png" alt="AnG Logo">
+      <!-- Nombre eliminado -->
+    </a>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#proceso">Proceso</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <img src="logo.png" alt="AnG Logo" class="hero-logo">
+    <div class="hero-badge">Doblaje & Actuación de Voz</div>
+    <h1 class="hero-title">Damos vida a tus personajes</h1>
+    <p class="hero-sub">Somos un equipo en formación apasionado por el doblaje. Ofrecemos nuestro talento de forma gratuita para tus proyectos.</p>
+    <a href="#contacto" class="btn-primary">Contactar ahora</a>
+  </section>
+
+  <section id="servicios">
+    <div class="section-header reveal">
+      <h2 class="section-title">Nuestros Servicios</h2>
+      <p class="section-subtitle">Especializados en doblaje al castellano para todo tipo de proyectos creativos.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">🎮</span>
+        <h3>Doblaje al Castellano</h3>
+        <p>Videojuegos y cortos (animados o no). Nos encargamos de dar voz a tus personajes con pasión.</p>
+      </div>
+      <div class="service-card reveal">
+        <span class="service-icon">🎙️</span>
+        <h3>Actuación de Voz</h3>
+        <p>Interpretación versátil para cualquier contenido que necesite una voz profesional en formación.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="section-header reveal">
+      <h2 class="section-title">Proyectos</h2>
+      <p class="section-subtitle">Echa un vistazo a nuestro trabajo más reciente.</p>
+    </div>
+    <div class="video-wrapper reveal">
+      <div class="video-container">
+        <iframe src="https://www.youtube.com/embed/ykZ18KglElM" title="YouTube video player" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section id="proceso">
+    <div class="section-header reveal">
+      <h2 class="section-title">¿Cómo trabajamos?</h2>
+      <p class="section-subtitle">Un proceso sencillo para colaborar en tu obra.</p>
+    </div>
+    <div class="steps-container">
+      <div class="step reveal">
+        <div class="step-number">1</div>
+        <h4>Envías tu proyecto</h4>
+        <p>Cuéntanos qué voces necesitas a través de nuestros canales.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-number">2</div>
+        <h4>Prueba de voz</h4>
+        <p>Hacemos una demo para asegurar que el tono es el correcto.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-number">3</div>
+        <h4>Grabación final</h4>
+        <p>Grabamos y editamos las líneas finales con la mejor calidad.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="section-header reveal">
+      <h2 class="section-title">¿Hablamos?</h2>
+      <p class="section-subtitle">Estamos deseando escuchar tu historia.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <h3>📧 Correo</h3>
+        <a href="mailto:contactoalfdubs@gmail.com" class="contact-link">contactoalfdubs@gmail.com</a>
+      </div>
+      <div class="contact-card reveal">
+        <h3>💬 Discord</h3>
+        <span class="discord-tag">alffandubs</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <img src="logo.png" alt="AnG Logo" class="footer-logo">
+    <p class="footer-text">© 2025 AnG Productions. Servicios gratuitos (Gente en formación).</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
